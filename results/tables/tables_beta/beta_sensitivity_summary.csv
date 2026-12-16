@@ -1,0 +1,7 @@
+"Scenario","N","R2_group","p_PERMANOVA","p_PERMDISP"
+"All samples",42,0.0738220982975492,1e-04,0.0019
+"Without treated UC",34,0.100831013476576,1e-04,0.0023
+"Adjusted for log10(library size)",42,0.0501710757313895,0.0023,NA
+"Rarefied to 100,000 reads",42,0.073238015483801,1e-04,0.0015
+"Rarefied to 250,000 reads",42,0.0732599051258752,1e-04,0.0015
+"Rarefied to 400,000 reads",42,0.073261224763024,1e-04,0.0015

@@ -1,0 +1,4 @@
+=== SRR15702533 2026-12-01T11:03:53Z ===
+=== SRR15702533 2026-12-01T11:20:37Z ===
+WARNING: The metagenome profile contains clades that represent multiple species merged into a single representant.
+An additional column listing the merged species is added to the MetaPhlAn output.

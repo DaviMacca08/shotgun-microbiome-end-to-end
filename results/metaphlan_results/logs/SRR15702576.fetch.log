@@ -1,0 +1,2 @@
+curl: (22) The requested URL returned error: 500
+ERROR: no FASTQ links returned by ENA for SRR15702576

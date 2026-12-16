@@ -1,0 +1,3 @@
+"SampleType","n","median_reads_processed","min_reads_processed","max_reads_processed","median_library_size","min_library_size","max_library_size","median_pct_assigned","min_pct_assigned"
+"Healthy",23,8007928,5636691,11220424,6361215,4337084,9901043,83.3072139309672,72.4061362860706
+"UC",19,2796531,782978,13848926,1549805,487811,11226257,80.3959438596616,47.321592740772

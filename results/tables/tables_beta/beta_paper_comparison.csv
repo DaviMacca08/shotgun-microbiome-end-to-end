@@ -1,0 +1,5 @@
+"Metric","This_analysis","Paper","Difference"
+"PERMANOVA R2, group effect (species level)",0.0738220982975492,0.083,-0.00917790170245079
+"MRM R2 (species level)",0.145065653913,0.121,0.0240656539129999
+"MRM coefficient d1 (case-reference vs reference-reference pairs)",0.0967327130748119,0.249,-0.152267286925188
+"MRM coefficient d2 (case-case vs reference-reference pairs)",0.110312521607311,0.189,-0.0786874783926888
