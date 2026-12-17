@@ -238,9 +238,6 @@ The project follows a modular and reproducible workflow.
 
 ``` text
 Metagenomics_shotgun_project/
-├── data/
-│   ├── metadata/
-│   └── raw FASTQ files (not versioned)
 │
 ├── results/
 │   ├── fastqc/
