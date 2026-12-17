@@ -12,7 +12,6 @@
 #   - Relationship between sequencing depth and alpha diversity
 #   - Sensitivity analyses: depth as covariate, rarefaction of the estimated
 #     reads, and cases without treatment
-#   - Comparison with the reference values of the published study (optional)
 # =========================================================
 
 
@@ -216,8 +215,7 @@ diagnose_lm <- function(fit, metric) {
   )
 }
 
-# Rarefy the samples with enough reads; samples below the depth keep all their
-# reads (as in the published study)
+# Rarefy the samples with enough reads; samples below the depth keep all their reads 
 rarefy_keep_low_depth <- function(counts, depth, seed) {
   
   set.seed(seed)
@@ -416,7 +414,7 @@ if (cfg$subject_col %in% colnames(meta)) {
 }
 
 # ---------------------------------------------------------
-# Treated cases (optional module)
+# Treated cases 
 # ---------------------------------------------------------
 
 is_ref  <- meta[[cfg$group_col]] == cfg$ref_level
@@ -546,7 +544,7 @@ for (metric in cfg$alpha$metrics) {
 
 
 # =========================================================
-# Linear regression (model 2 of the published study)
+# Linear regression 
 # =========================================================
 
 message(
@@ -775,7 +773,7 @@ if (isTRUE(cfg$sensitivity$depth_covariate)) {
 }
 
 # ---------------------------------------------------------
-# Cases without treatment (as in the published study)
+# Cases without treatment 
 # ---------------------------------------------------------
 
 if (isTRUE(cfg$sensitivity$exclude_treated_cases) && any(alpha_df$Case_treated)) {
@@ -1016,7 +1014,7 @@ sensitivity_summary$Scenario <- as.character(sensitivity_summary$Scenario)
 
 
 # =========================================================
-# Comparison with the published study (optional module)
+# Comparison with the published study
 # =========================================================
 
 paper_comparison <- NULL

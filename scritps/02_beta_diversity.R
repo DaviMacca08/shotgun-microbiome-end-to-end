@@ -13,7 +13,6 @@
 #   - Sensitivity analyses: cases without treatment and sequencing depth
 #   - Exploratory QC plots: species prevalence vs abundance, sequencing depth,
 #     MetaPhlAn assignment rate, phylum composition, rarefaction curves
-#   - Comparison with the reference values of the published study (optional)
 # =========================================================
 
 
@@ -24,16 +23,6 @@
 source(here::here("Setup_Environment", "setup.R"))
 
 set_seed(cfg$seed)
-
-stopifnot(
-  !is.null(paths$obj),
-  !is.null(paths$obj_beta),
-  !is.null(paths$tables_beta),
-  !is.null(paths$plot_phy),
-  !is.null(paths$plot_beta),
-  !is.null(paths$logs),
-  exists("group_palette")
-)
 
 
 # =========================================================
@@ -82,13 +71,13 @@ get_community <- function(ps) {
 # The response object must exist in the calling environment.
 build_formula <- function(response, extra = NULL) {
   
-  env <- parent.frame() # chiama l'ambiente con i rispettivi oggetti cosi non li passi in funzione
+  env <- parent.frame() 
   
   stats::reformulate(
     c(cfg$group_col, cfg$covariates, extra),
     response = response,
     env = env
-  ) # crea la formula ststistica
+  )
 }
 
 # The model matrix must have full rank (no collinearity or confounding)
@@ -313,7 +302,7 @@ tidy_mrm <- function(x, level, scenario) {
 }
 
 # PCoA plot: colour = disease status, shape = UC therapy, 95% ellipses,
-# PERMANOVA result in the corner (as in Fig. 1 of the published study)
+# PERMANOVA result in the corner 
 plot_pcoa <- function(res, title, subtitle) {
   
   coordinates <- droplevels(res$coordinates)
@@ -578,7 +567,7 @@ phylum_colors <- function(phyla) {
   
   colors <- stats::setNames(colors, major)
   
-  if (other %in% phyla) colors[other] <- "grey70"
+  if (other %in% phyla) colors[other] <- "#999999"
   
   colors
 }
@@ -612,13 +601,14 @@ plot_composition <- function(phylum_mat, meta_all) {
   plot_mat <- phylum_mat[, major, drop = FALSE]
   
   if (length(minor) > 0) {
+    other_abundance <- rowSums(phylum_mat[, minor, drop = FALSE])
+    
     plot_mat <- cbind(
       plot_mat,
-      stats::setNames(
-        rowSums(phylum_mat[, minor, drop = FALSE]),
-        cfg$composition$other_label
-      )
+      Other = other_abundance
     )
+    
+    colnames(plot_mat)[ncol(plot_mat)] <- cfg$composition$other_label
   }
   
   composition_df <- data.frame(
@@ -671,7 +661,7 @@ plot_composition <- function(phylum_mat, meta_all) {
     )
 }
 
-# Rarefaction curves of the estimated reads (base graphics, as in the 16S analysis)
+# Rarefaction curves of the estimated reads 
 save_rarefaction_curves <- function(counts_comm, meta_all, file) {
   
   xmax <- if (is.null(cfg$beta$rarecurve$xmax)) {
@@ -949,7 +939,6 @@ age_group_summary <- meta |>
 print(age_group_summary)
 
 # Sequencing depth by group: sequencing depth is the main technical confounder
-# (the published study reports much lower depth in the case group)
 message("[QC] Sequencing depth and assignment rate by clinical group:")
 
 depth_group_summary <- meta |>
@@ -1008,7 +997,7 @@ if (cfg$subject_col %in% colnames(meta)) {
 }
 
 # ---------------------------------------------------------
-# Therapy of the cases (optional module, Fig. 1 of the published study)
+# Therapy of the cases
 # ---------------------------------------------------------
 
 message("[ANALYSIS] Reading therapy information...")
@@ -1223,7 +1212,7 @@ add_sensitivity <- function(scenario, n, permanova, permdisp = NULL) {
 add_sensitivity("All samples", nrow(meta), res_species$permanova, res_species$permdisp)
 
 # ---------------------------------------------------------
-# Cases without treatment (as in the published study)
+# Cases without treatment 
 # ---------------------------------------------------------
 
 res_species_untreated <- NULL
@@ -1409,8 +1398,7 @@ if (!is.null(mrm_results)) {
   print(mrm_results)
 }
 
-# Reference values of the published study (optional module; different
-# profiling tools: the numbers are expected to be similar, not identical)
+# Reference values of the published study 
 paper_comparison <- NULL
 
 if (!is.null(cfg$paper)) {
@@ -1540,8 +1528,7 @@ for (table_name in names(result_tables)) {
 }
 
 # ---------------------------------------------------------
-# Beta-diversity plots (plot_beta); the exploratory plots were
-# saved in plot_phy when they were generated
+# Beta-diversity plots (plot_beta)
 # ---------------------------------------------------------
 
 save_plot(res_species$pcoa_plot, filename = "pcoa_bray_curtis_species.png", dir = paths$plot_beta)
